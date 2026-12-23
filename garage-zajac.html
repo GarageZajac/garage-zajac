@@ -323,11 +323,108 @@ table.pzl select{border:none;border-bottom:1px solid #c9c9c4;padding:4px 2px;bac
 .gbtn.warn{border-color:var(--gold);color:var(--run);font-weight:600}.gbtn.warn .dot{background:var(--run)}
 .gbtn.err{border-color:#ecc9c6;color:var(--bad)}.gbtn.err .dot{background:var(--bad)}
 @keyframes gPulse{50%{opacity:.3}}
+/* photos */
+.photos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.ph{position:relative;width:96px;height:96px;border-radius:8px;overflow:hidden;background:#eeeeea;border:1px solid var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block}
+.ph.off img{visibility:hidden}
+.ph.off::after{content:"zdjęcie na Dysku Google";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:#999;padding:6px}
+.ph-del{position:absolute;top:4px;right:4px;border:none;background:rgba(0,0,0,.55);color:#fff;border-radius:50%;width:26px;height:26px;font-size:12px;line-height:1;padding:0}
+.ph-add{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+#phBig{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center}
+#phBig.open{display:flex}
+#phBig img{max-width:96vw;max-height:92vh;border-radius:4px}
+#phBig button{position:absolute;top:12px;right:12px;border:none;background:rgba(255,255,255,.2);color:#fff;border-radius:50%;width:40px;height:40px;font-size:18px}
 /* settings */
 .panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;max-width:760px;margin-bottom:16px}
 .panel h3{margin:0 0 10px;font-size:15px}
 .panel p{margin:6px 0 12px;color:#4b4b47;line-height:1.5}
 
+/* ---------- phone (narrow screens only – the computer view does not change) ---------- */
+.mcards,.mcal,.mmag{display:none}
+@media (max-width:760px){
+  body{font-size:15px}
+  header{flex-wrap:wrap;gap:8px;padding:8px 10px}
+  header .logo{width:34px;height:34px}
+  .brand span{display:none}
+  .brand b{font-size:16px}
+  nav{order:5;width:100%;margin:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{white-space:nowrap;padding:8px 11px;flex:none}
+  .gbtn{padding:5px 9px;font-size:12px}
+  #btnNew{position:fixed;right:14px;bottom:18px;z-index:15;border-radius:28px;padding:14px 20px;font-size:16px;box-shadow:0 6px 18px rgba(20,49,93,.4)}
+  main{padding:12px 10px 90px}
+  .toolbar{gap:8px}
+  .toolbar h2{font-size:17px;width:100%}
+  .toolbar input[type=search],.hist-search{width:100%!important}
+  .board{display:none}
+  .mcards{display:flex;flex-direction:column;gap:10px}
+  .mcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+  .mcard:active{background:#f7f9fc}
+  .mc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .mc-top b{color:var(--navy);font-size:16px}
+  .mcard .sub{font-size:13px;color:var(--grey);margin:2px 0 8px}
+  .mcard .st{min-height:0}
+  .mc-dots{display:flex;gap:4px;margin-top:8px}
+  .mc-dots i{flex:1;height:5px;border-radius:3px;background:#e4e4e0}
+  .mc-dots i.done,.mc-dots i.skip{background:var(--ok)}.mc-dots i.run{background:var(--gold)}.mc-dots i.bad{background:var(--bad)}
+  .legend{font-size:11.5px;gap:8px}
+  .overlay{padding:0}
+  .sheet,.ksheet{width:100%;min-height:100%;border-radius:0}
+  .sheet-top{top:0;border-radius:0;padding:10px 12px}
+  .sheet-top .logo{display:none}
+  .sheet-top h3{font-size:16px}
+  .sheet-body{padding:4px 12px 16px}
+  .sheet-foot{bottom:0;flex-wrap:wrap;padding:10px 12px;border-radius:0}
+  .sheet-foot .btn{flex:1 1 auto}
+  .sheet-foot .spacer{display:none}
+  .g2,.g3{grid-template-columns:1fr}
+  .g4{grid-template-columns:1fr 1fr}
+  .f input,.f select,.f textarea,.kat-pop input{font-size:16px}
+  .f input,.f select{padding:8px 2px}
+  .f label{font-size:12.5px}
+  .checks{gap:6px 16px}
+  .checks label{font-size:15px;padding:4px 0}
+  .checks input{width:20px;height:20px}
+  .stage{padding:10px}
+  .stage .head{flex-wrap:wrap}
+  .k-open{flex-wrap:wrap}
+  .k-info{grid-template-columns:1fr 1fr}
+  .nm-wrap .pick{padding:6px 10px;font-size:14px}
+  table.cost{display:block;overflow-x:auto}
+  table.cost input{min-width:70px;font-size:16px}
+  .typ-box{flex-direction:column}
+  .kpi,.kpi.kpi5,.so-sum{grid-template-columns:1fr 1fr}
+  .panel{padding:14px}
+  .cal{overflow-x:auto}.cal-head,.cal-grid{min-width:700px}
+  .kat-pop{width:calc(100vw - 16px)}
+  .toast{width:calc(100% - 24px);text-align:center;bottom:86px}
+  #fPrint,#fPrintK2{display:none}
+  .cal{display:none}
+  .mcal{display:flex;flex-direction:column;gap:8px}
+  .mday{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .mday.today{border-color:var(--navy);box-shadow:inset 3px 0 0 var(--navy)}
+  .mday.none{background:transparent;border-style:dashed;padding:6px 10px}
+  .mday h5{margin:0 0 4px;font-size:13.5px;color:var(--navy)}
+  .mday h5::first-letter{text-transform:uppercase}
+  #magHint{display:none!important}
+  .mday.none h5{color:#aaa;margin:0}
+  .mday .ev{white-space:normal;font-size:13.5px;padding:6px 8px;margin-top:4px}
+  #magTable{display:none}
+  .mmag{display:flex;flex-direction:column;gap:8px}
+  .mitem{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+  .mitem b{font-size:15px}
+  .mitem .q{font-size:20px;font-weight:700;color:var(--navy);text-align:right;grid-row:span 2}
+  .mitem .q.neg{color:var(--bad)}.mitem .q.zero{color:#aaa}
+  .mitem .q small{display:block;font-size:11px;font-weight:400;color:var(--grey)}
+  .mitem .sub{font-size:12.5px;color:var(--grey)}
+  .zones{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .zones button{flex:none}
+  #splash h1{font-size:40px}
+  #splash .sp-logo{width:110px;height:110px}
+  #splash .sp-tag{font-size:13px;letter-spacing:2px}
+  #splash .sp-go{font-size:24px;padding:16px 44px 15px}
+}
 /* ---------- print ---------- */
 #print{display:none}
 @media print{
@@ -541,6 +638,7 @@ table.pzl select{border:none;border-bottom:1px solid #c9c9c4;padding:4px 2px;bac
       <span class="muted" id="boardCount"></span>
     </div>
     <div class="board" id="board"></div>
+    <div class="mcards" id="mcards"></div>
     <div class="legend">
       <span><i style="background:var(--ok-bg);border:1px solid var(--ok)"></i>zakończony</span>
       <span><i style="background:var(--run-bg);border:1px solid var(--gold)"></i>w trakcie / aktualny etap</span>
@@ -564,6 +662,7 @@ table.pzl select{border:none;border-bottom:1px solid #c9c9c4;padding:4px 2px;bac
       </div>
     </div>
     <div class="cal" id="cal"></div>
+    <div class="mcal" id="mcal"></div>
     <div class="legend">
       <span><i class="e-przyjecie" style="border-left:3px solid"></i>przyjęcie</span>
       <span><i class="e-diagnoza" style="border-left:3px solid"></i>diagnoza</span>
@@ -612,6 +711,7 @@ table.pzl select{border:none;border-bottom:1px solid #c9c9c4;padding:4px 2px;bac
     </div>
     <div class="zones" id="magZones"></div>
     <div class="data-table" id="magTable"></div>
+    <div class="mmag" id="mmag"></div>
     <p class="muted" style="font-size:12px;margin-top:8px" id="magHint">Stan zwiększa się po zapisaniu faktury zakupu lub paragonu, a zmniejsza się automatycznie po wystawieniu faktury sprzedaży z tym towarem. Strefę, stan i cenę sprzedaży możesz poprawić bezpośrednio w tabeli.</p>
   </section>
 
@@ -770,6 +870,11 @@ table.pzl select{border:none;border-bottom:1px solid #c9c9c4;padding:4px 2px;bac
 
       <div class="sec"><h4><span class="n">3</span>Objawy usterki</h4>
         <div class="f"><textarea name="objawy" placeholder="Opis objawów zgłoszonych przez klienta"></textarea></div>
+      </div>
+
+      <div class="sec"><h4>Zdjęcia <span class="muted" style="font-weight:400;font-size:12px">(zapisują się na Dysku Google)</span></h4>
+        <div class="photos" id="fPhotos"></div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label class="btn small ph-add">📷 Dodaj zdjęcie<input type="file" id="phInput" accept="image/*" multiple hidden></label><span class="muted" id="phInfo" style="font-size:12.5px"></span></div>
       </div>
 
       <div class="sec"><h4><span class="n">4</span>Zakres prac</h4>
@@ -1044,6 +1149,7 @@ table.pzl select{border:none;border-bottom:1px solid #c9c9c4;padding:4px 2px;bac
 </div>
 
 <div class="kat-pop" id="katPop"><input id="katPopQ" placeholder="Szukaj…"><ul id="katPopList"></ul></div>
+<div id="phBig"><img alt=""><button type="button" title="Zamknij">✕</button></div>
 <div id="print"></div>
 <div class="toast" id="toast"></div>
 
@@ -1191,6 +1297,7 @@ function renderBoard(){
   $("#boardCount").textContent = `W warsztacie: ${active} ${active === 1 ? "pojazd" : (active%10>=2 && active%10<=4 && (active%100<10||active%100>=20)) ? "pojazdy" : "pojazdów"}`;
   if(!list.length){
     $("#board").innerHTML = `<div class="empty">${db.orders.length ? "Brak pojazdów pasujących do wyszukiwania." : 'Brak pojazdów w warsztacie.<br><br><button class="btn primary" onclick="openForm()">+ Przyjmij pierwszy pojazd</button>'}</div>`;
+    $("#mcards").innerHTML = $("#board").innerHTML;
     return;
   }
   const icon = {done:"✓", run:"●", wait:"○", bad:"!", skip:"–"};
@@ -1207,8 +1314,18 @@ function renderBoard(){
     h += `</tr>`;
   }
   $("#board").innerHTML = h + `</tbody></table>`;
+  // phone: one card per vehicle with its current stage
+  $("#mcards").innerHTML = list.map(o => {
+    const cur = currentStage(o), s = STAGES.find(x => x.k === cur), st = s ? stageState(o, s.k) : null;
+    const cls = st ? (st.state === "wait" ? "run" : st.state) : "done";
+    return `<div class="mcard car" data-id="${o.id}"><div class="mc-top"><b>${esc(o.marka)} ${esc(o.model)}</b><span class="plate">${esc((o.rej||"—").toUpperCase())}</span></div>
+      <div class="sub">${esc(o.klient)}${o.telefon ? " · " + esc(o.telefon) : ""} · nr ${esc(o.nr)}${o.faktura ? ` <span class="fv-badge">${isPar(o.faktura) ? "PAR" : "FV"} ${esc(o.faktura.nr)}</span>` : ""}</div>
+      <div class="st ${cls}"><div class="t">${s ? `${s.n} ${esc(s.name)}: ${esc(st.state === "wait" ? "do zrobienia" : st.label.toLowerCase())}` : "✓ Odebrany"}</div>${st && st.detail ? `<div class="d">${esc(st.detail)}</div>` : ""}</div>
+      <div class="mc-dots">${STAGES.map(x => { const q = stageState(o, x.k).state; return `<i class="${x.k === cur && q === "wait" ? "run" : q}" title="${esc(x.name)}"></i>`; }).join("")}</div></div>`;
+  }).join("");
 }
 $("#board").addEventListener("click", e => { const tr = e.target.closest("tr.car"); if(tr) openForm(tr.dataset.id); });
+$("#mcards").addEventListener("click", e => { const c = e.target.closest(".mcard"); if(c) openForm(c.dataset.id); });
 $("#q").addEventListener("input", renderBoard);
 $("#showDone").addEventListener("change", renderBoard);
 
@@ -1276,7 +1393,15 @@ function renderCal(){
     h += `</div>`;
   }
   $("#cal").innerHTML = h + `</div>`;
+  // phone: the same events as a list of days
+  const DN = ["niedziela","poniedziałek","wtorek","środa","czwartek","piątek","sobota"];
+  $("#mcal").innerHTML = days.filter(d => calMode === "week" || (d.getMonth() === calRef.getMonth() && (ev[iso(d)] || []).length)).map(d => {
+    const di = iso(d), list = (ev[di] || []).sort((a, b) => order[a.type] - order[b.type]);
+    return `<div class="mday${di === t ? " today" : ""}${list.length ? "" : " none"}"><h5>${DN[d.getDay()]} ${d.getDate()} ${MONTHS_G[d.getMonth()]}${list.length ? "" : " – brak wpisów"}</h5>` +
+      list.map(e => `<span class="ev e-${e.type}" data-id="${e.o.id}">${esc(e.label)}</span>`).join("") + `</div>`;
+  }).join("") || `<div class="empty">Brak wpisów w tym miesiącu.</div>`;
 }
+$("#mcal").addEventListener("click", e => { const ev = e.target.closest(".ev"); if(ev) openForm(ev.dataset.id); });
 $("#cal").addEventListener("click", e => {
   const ev = e.target.closest(".ev"); if(ev) return openForm(ev.dataset.id);
   const more = e.target.closest(".more"); if(more){ calRef = parseIso(more.dataset.day); calMode = "week"; renderCal(); }
@@ -1436,6 +1561,7 @@ function openForm(id){
   items = o ? getItems(o) : [];
   if(o) (saveForm.lastSaved = saveForm.lastSaved || {})[o.id] = items.map(x => Object.assign({}, x));
   renderItems();
+  phRender(o);
   dirty = false;
   updateCalc();
   updateFvButtons();
@@ -1686,7 +1812,7 @@ function pickerRender(){
 function pickerOpen(anchor, src, pick, owner, q, empty){
   Object.assign(picker, {src, pick, owner: owner || null, sel: 0, empty});
   const r = anchor.getBoundingClientRect(), pop = $("#katPop");
-  pop.style.left = Math.max(8, Math.min(r.left, innerWidth - 450)) + "px";
+  pop.style.left = Math.max(8, Math.min(r.left, innerWidth - Math.min(450, innerWidth - 8))) + "px";
   pop.style.top = (innerHeight - r.bottom > 350 ? r.bottom + 4 : Math.max(8, r.top - 344)) + "px";
   $("#katPopQ").value = q || "";
   pop.classList.add("open"); pickerRender();
@@ -2464,8 +2590,27 @@ function renderMag(){
     $("#magTable").innerHTML = list.length ? `<table><thead><tr><th>Data</th><th>Rodzaj</th><th>Nr dokumentu</th><th>Dostawca</th><th>Pozycje</th><th class="r">Netto</th><th class="r">Brutto</th></tr></thead><tbody>` +
       list.map(d => `<tr class="click" data-doc="${d.id}"><td>${fmtD(d.data)}</td><td><span class="src ${d.typ === "paragon" ? "pa" : "fz"}">${d.typ === "paragon" ? "paragon" : "faktura zakupu"}</span></td><td>${esc(d.nr)}</td><td>${esc(d.dostawca)}</td><td>${esc(d.lines.map(l => l.nazwa).slice(0, 3).join(", "))}${d.lines.length > 3 ? ` +${d.lines.length - 3}` : ""}</td><td class="r">${money(d.netto)}</td><td class="r"><b>${money(d.brutto)}</b></td></tr>`).join("") + `</tbody></table>`
       : `<div class="empty">Brak dokumentów zakupu.<br>Wprowadź fakturę zakupu lub paragon przyciskiem „+ Przyjęcie towaru”.</div>`;
+  }  renderMagMobile();
+}
+// phone: warehouse as cards (stock corrections and prices are changed on the computer)
+function renderMagMobile(){
+  const q = kkey($("#magQ").value), cur = esc(db.settings.cur);
+  if(magTab === "stock"){
+    const list = db.katalog.filter(e => e.mag && (!magZone || e.strefa === magZone) && (!$("#magOnly").checked || num(e.stan) > 0) && (!q || kkey(e.nazwa).includes(q)))
+      .sort((a, b) => (a.strefa || "~").localeCompare(b.strefa || "~") || a.nazwa.localeCompare(b.nazwa, "pl"));
+    $("#mmag").innerHTML = list.length ? list.map(e => { const st = num(e.stan); return `<div class="mitem"><b>${e.strefa ? `<span class="zone">${esc(e.strefa)}</span> ` : ""}${esc(e.nazwa)}</b>
+      <div class="q ${st < 0 ? "neg" : st === 0 ? "zero" : ""}">${hrs(st)}<small>na stanie</small></div>
+      <div class="sub">zakup ${e.cenaZakupu ? money(e.cenaZakupu) + " " + cur : "—"} · sprzedaż ${num(e.cena) ? money(e.cena) + " " + cur : "—"}${e.ostDostawa ? " · dostawa " + fmtD(e.ostDostawa) : ""}</div></div>`; }).join("")
+      : $("#magTable").innerHTML;
+  } else {
+    const list = db.magazynDocs.filter(d => !q || kkey([d.nr, d.dostawca, ...d.lines.map(l => l.nazwa)].join(" ")).includes(q)).sort((a, b) => b.data.localeCompare(a.data));
+    $("#mmag").innerHTML = list.length ? list.map(d => `<div class="mitem click" data-doc="${d.id}"><b>${esc(d.dostawca || "—")} <span class="src ${d.typ === "paragon" ? "pa" : "fz"}">${d.typ === "paragon" ? "paragon" : "faktura"} ${esc(d.nr)}</span></b>
+      <div class="q">${money(d.brutto)}<small>${cur} brutto</small></div>
+      <div class="sub">${fmtD(d.data)} · ${esc(d.lines.map(l => l.nazwa).slice(0, 3).join(", "))}${d.lines.length > 3 ? ` +${d.lines.length - 3}` : ""}</div></div>`).join("")
+      : $("#magTable").innerHTML;
   }
 }
+$("#mmag").addEventListener("click", e => { const c = e.target.closest("[data-doc]"); if(c) openPz(c.dataset.doc); });
 $$("[data-mtab]").forEach(b => b.onclick = () => { magTab = b.dataset.mtab; renderMag(); });
 $("#magZones").addEventListener("click", e => { const b = e.target.closest("[data-zone]"); if(b){ magZone = b.dataset.zone; renderMag(); } });
 $("#magQ").addEventListener("input", renderMag);
@@ -2963,7 +3108,7 @@ async function gfetch(url, opt = {}){
 async function cloudWho(){
   try{
     const j = await (await gfetch("https://www.googleapis.com/oauth2/v3/userinfo")).json();
-    if(j.email && cloud.meta.email && j.email !== cloud.meta.email){ cloud.meta.fileId = null; cloud.meta.remote = null; }   // another account: its own file
+    if(j.email && cloud.meta.email && j.email !== cloud.meta.email){ cloud.meta.fileId = null; cloud.meta.remote = null; cloud.meta.photoFolder = null; }   // another account: its own file
     if(j.email) cloud.meta.email = j.email;
     cloudSaveMeta();
   }catch(e){ if(e.auth) throw e; }
@@ -3077,6 +3222,92 @@ function cloudBoot(){
   cloudUI(cloud.meta.enabled ? "warn" : "off", cloud.meta.enabled ? "Połącz z Google" : "");
   if(!document.getElementById("splash") && cloud.meta.enabled && cloudAllowed() && gisReady()) { /* no click yet: wait for the button */ }
 }
+
+
+/* ================= photos of a repair (files on Google Drive) ================= */
+const PH_FOLDER = "Garage Zając – zdjęcia";
+const phCache = {};   // Drive file id -> picture in memory
+async function phFolder(){
+  if(cloud.meta.photoFolder) return cloud.meta.photoFolder;
+  const q = encodeURIComponent(`name='${PH_FOLDER}' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+  const j = await (await gfetch(`${DRV}?q=${q}&spaces=drive&fields=files(id)`)).json();
+  let id = j.files && j.files[0] && j.files[0].id;
+  if(!id){
+    const r = await gfetch(`${DRV}?fields=id`, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({name: PH_FOLDER, mimeType: "application/vnd.google-apps.folder"})});
+    id = (await r.json()).id;
+  }
+  cloud.meta.photoFolder = id; cloudSaveMeta(); return id;
+}
+// photos from the phone are large: shrink to max 1600 px, JPEG
+function phShrink(file){
+  return new Promise((res, rej) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      c.toBlob(b => b ? res(b) : rej(new Error("nie udało się zmniejszyć zdjęcia")), "image/jpeg", .82);
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); rej(new Error("nie udało się odczytać zdjęcia")); };
+    img.src = u;
+  });
+}
+async function phUpload(blob, name){
+  const folder = await phFolder(), b = "gz" + Math.random().toString(36).slice(2);
+  const meta = JSON.stringify({name, parents: [folder], mimeType: "image/jpeg"});
+  const body = new Blob([`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${b}\r\nContent-Type: image/jpeg\r\n\r\n`, blob, `\r\n--${b}--`]);
+  const r = await gfetch(`${UPL}?uploadType=multipart&fields=id`, {method: "POST", headers: {"Content-Type": "multipart/related; boundary=" + b}, body});
+  return (await r.json()).id;
+}
+function phRender(o){
+  const list = (o && o.zdjecia) || [];
+  $("#fPhotos").innerHTML = list.length ? list.map((p, i) => `<div class="ph"><img alt="" data-phid="${esc(p.id)}"><button type="button" class="ph-del" data-phdel="${i}" title="Usuń zdjęcie">✕</button></div>`).join("")
+    : `<span class="muted" style="font-size:12.5px">${cloudAllowed() ? "Brak zdjęć." : "Zdjęcia działają w wersji internetowej programu, po zalogowaniu przez Google."}</span>`;
+  $$("#fPhotos img").forEach(phLoad);
+}
+async function phLoad(img){
+  const id = img.dataset.phid;
+  if(phCache[id]){ img.src = phCache[id]; return; }
+  if(!cloud.tok){ img.parentNode.classList.add("off"); return; }
+  try{ const b = await (await gfetch(`${DRV}/${id}?alt=media`)).blob(); phCache[id] = URL.createObjectURL(b); img.src = phCache[id]; }
+  catch(e){ img.parentNode.classList.add("off"); }
+}
+["input", "change"].forEach(t => $("#phInput").addEventListener(t, e => e.stopPropagation()));   // not a change of the form itself
+$("#phInput").addEventListener("change", async e => {
+  const files = [...e.target.files]; e.target.value = "";
+  if(!files.length) return;
+  if(!cloud.tok){ alert(cloudAllowed() ? "Zdjęcia zapisują się na Dysku Google – najpierw zaloguj się przez Google (przycisk u góry ekranu)." : "Zdjęcia działają w wersji internetowej programu, po zalogowaniu przez Google."); return; }
+  const o = dirty || !editingId ? saveForm() : db.orders.find(x => x.id === editingId);
+  if(!o) return;
+  o.zdjecia = o.zdjecia || [];
+  for(let i = 0; i < files.length; i++){
+    $("#phInfo").textContent = `Wysyłanie zdjęcia ${i + 1} z ${files.length}…`;
+    try{
+      const blob = await phShrink(files[i]);
+      const name = `${(o.rej || o.nr || "zlecenie").replace(/[^\w-]+/g, "")}_${todayIso()}_${Date.now().toString(36)}.jpg`;
+      const id = await phUpload(blob, name);
+      phCache[id] = URL.createObjectURL(blob);
+      o.zdjecia.push({id, data: todayIso()}); persist();
+      if(editingId === o.id) phRender(o);
+    }catch(err){ console.error(err); alert("Nie udało się wysłać zdjęcia: " + (err.auth ? "połączenie z Google wygasło – zaloguj się ponownie" : err.message)); break; }
+  }
+  $("#phInfo").textContent = "";
+});
+$("#fPhotos").addEventListener("click", async e => {
+  const d = e.target.closest("[data-phdel]");
+  if(d){
+    const o = db.orders.find(x => x.id === editingId); if(!o || !o.zdjecia) return;
+    const p = o.zdjecia[+d.dataset.phdel]; if(!p) return;
+    if(!confirm("Usunąć to zdjęcie? Zostanie też usunięte z Dysku Google.")) return;
+    o.zdjecia.splice(+d.dataset.phdel, 1); persist(); phRender(o);
+    if(cloud.tok){ try{ await gfetch(`${DRV}/${p.id}`, {method: "DELETE"}); }catch(err){} }
+    return;
+  }
+  const img = e.target.closest("img");
+  if(img && img.src){ $("#phBig img").src = img.src; $("#phBig").classList.add("open"); }
+});
+$("#phBig").addEventListener("click", () => $("#phBig").classList.remove("open"));
+window.addEventListener("keydown", e => { if(e.key === "Escape" && $("#phBig").classList.contains("open")){ e.stopImmediatePropagation(); e.preventDefault(); $("#phBig").classList.remove("open"); } }, true);
 
 /* ================= start ================= */
 if(!db.katalogInit){ db.orders.forEach(o => katLearn(getItems(o))); db.katalogInit = true; persist(); }
