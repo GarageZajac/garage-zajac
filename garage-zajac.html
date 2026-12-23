@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Garage Zając – Warsztat</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2242%22 fill=%22%23D9A441%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2230%22 fill=%22%2314315D%22/%3E %3Cpath d=%22M 91.94,47.80 L 91.94,52.20 L 84.15,51.79 L 84.15,48.21 Z%22 fill=%22%2314315D%22/%3E %3Cpath d=%22M 89.59,64.02 L 87.91,68.08 L 80.87,64.72 L 82.24,61.42 Z%22 fill=%22%2314315D%22/%3E %3Cpath d=%22M 81.21,78.10 L 78.10,81.21 L 72.88,75.42 L 75.42,72.88 Z%22 fill=%22%2314315D%22/%3E %3Cpath d=%22M 68.08,87.91 L 64.02,89.59 L 61.42,82.24 L 64.72,80.87 Z%22 fill=%22%2314315D%22/%3E %3Cpath d=%22M 52.20,91.94 L 47.80,91.94 L 48.21,84.15 L 51.79,84.15 Z%22 fill=%22%2314315D%22/%3E %3Cpath d=%22M 35.98,89.59 L 31.92,87.91 L 35.28,80.87 L 38.58,82.24 Z%22 fill=%22%2314315D%22/%3E %3Cpath d=%22M 21.90,81.21 L 18.79,78.10 L 24.58,72.88 L 27.12,75.42 Z%22 fill=%22%2314315D%22/%3E %3Cpath d=%22M 12.09,68.08 L 10.41,64.02 L 17.76,61.42 L 19.13,64.72 Z%22 fill=%22%2314315D%22/%3E %3Cpath d=%22M 8.06,52.20 L 8.06,47.80 L 15.85,48.21 L 15.85,51.79 Z%22 fill=%22%2314315D%22/%3E %3Cpath d=%22M 10.41,35.98 L 12.09,31.92 L 19.13,35.28 L 17.76,38.58 Z%22 fill=%22%2314315D%22/%3E %3Cpath d=%22M 18.79,21.90 L 21.90,18.79 L 27.12,24.58 L 24.58,27.12 Z%22 fill=%22%2314315D%22/%3E %3Cpath d=%22M 31.92,12.09 L 35.98,10.41 L 38.58,17.76 L 35.28,19.13 Z%22 fill=%22%2314315D%22/%3E %3Cpath d=%22M 47.80,8.06 L 52.20,8.06 L 51.79,15.85 L 48.21,15.85 Z%22 fill=%22%2314315D%22/%3E %3Cpath d=%22M 64.02,10.41 L 68.08,12.09 L 64.72,19.13 L 61.42,17.76 Z%22 fill=%22%2314315D%22/%3E %3Cpath d=%22M 78.10,18.79 L 81.21,21.90 L 75.42,27.12 L 72.88,24.58 Z%22 fill=%22%2314315D%22/%3E %3Cpath d=%22M 87.91,31.92 L 89.59,35.98 L 82.24,38.58 L 80.87,35.28 Z%22 fill=%22%2314315D%22/%3E %3Ccircle cx=%2250%22 cy=%2250%22 r=%2225.80%22 fill=%22none%22 stroke=%22%23D9A441%22 stroke-width=%221.6%22/%3E %3Ctext x=%2250%22 y=%2259.36%22 font-family=%22Georgia,%27Times New Roman%27,serif%22 font-weight=%22700%22 font-size=%2226%22 fill=%22%23D9A441%22 text-anchor=%22middle%22%3EGZ%3C/text%3E%3C/svg%3E">
+<script src="https://accounts.google.com/gsi/client" async defer onload="window.gisLoaded && gisLoaded()"></script>
 <style>
 :root{
   --navy:#14315d; --gold:#d9a441; --gold-d:#c08f2e;
@@ -312,6 +314,15 @@ table.pzl select{border:none;border-bottom:1px solid #c9c9c4;padding:4px 2px;bac
 #soOverlay{z-index:40;background:rgba(20,30,45,.35)}
 .so-cost{border-bottom:1px dashed #b9b9b4!important}
 .so-cost.manual{color:var(--run);font-weight:600}
+/* google drive */
+.gbtn{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:18px;padding:5px 12px 5px 9px;font-size:12.5px;color:var(--ink);white-space:nowrap}
+.gbtn:hover{border-color:#b9b9b4}
+.gbtn .dot{width:8px;height:8px;border-radius:50%;background:#c4c4bf;flex:none}
+.gbtn.ok .dot{background:var(--ok)}
+.gbtn.busy .dot{background:var(--gold);animation:gPulse 1s ease-in-out infinite}
+.gbtn.warn{border-color:var(--gold);color:var(--run);font-weight:600}.gbtn.warn .dot{background:var(--run)}
+.gbtn.err{border-color:#ecc9c6;color:var(--bad)}.gbtn.err .dot{background:var(--bad)}
+@keyframes gPulse{50%{opacity:.3}}
 /* settings */
 .panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;max-width:760px;margin-bottom:16px}
 .panel h3{margin:0 0 10px;font-size:15px}
@@ -452,6 +463,7 @@ table.pzl select{border:none;border-bottom:1px solid #c9c9c4;padding:4px 2px;bac
   let running = false, timer = null;
   function start(){
     if(running) return; running = true;
+    try{ if(window.onSplashGo) window.onSplashGo(); }catch(e){}
     go.classList.add("sp-pressed"); go.disabled = true;
     setTimeout(() => go.classList.remove("sp-pressed"), 160);
     car.classList.add("sp-start");
@@ -514,6 +526,7 @@ table.pzl select{border:none;border-bottom:1px solid #c9c9c4;padding:4px 2px;bac
     <button data-view="settings">Ustawienia i kopia</button>
   </nav>
   <div class="spacer"></div>
+  <button class="gbtn" id="gBtn" title="Dane na Dysku Google" style="display:none"><span class="dot"></span><span id="gTxt">Zaloguj przez Google</span></button>
   <button class="btn primary" id="btnNew">+ Przyjmij pojazd</button>
 </header>
 
@@ -686,6 +699,16 @@ table.pzl select{border:none;border-bottom:1px solid #c9c9c4;padding:4px 2px;bac
       <details class="base"><summary>Części i usługi (kosztorys) <span class="muted" id="katCount"></span></summary>
         <div class="bar"><input type="search" id="katQ" placeholder="Szukaj w katalogu…"><button class="btn small" id="katAdd">+ Dodaj do katalogu</button></div>
         <table class="kat" id="katTable"></table></details>
+    </div>
+    <div class="panel" id="gPanel">
+      <h3>Dysk Google – te same dane na każdym urządzeniu</h3>
+      <p>Po zalogowaniu kontem Google dane programu zapisują się same na Twoim Dysku Google, w pliku <b>garage-zajac-dane.json</b>. Na innym komputerze albo w telefonie otwierasz ten sam adres programu, logujesz się tym samym kontem i masz te same dane. Program ma dostęp tylko do tego jednego pliku, nie widzi reszty Twojego Dysku.</p>
+      <p id="gInfo" style="font-weight:600;color:var(--navy)"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="gBtns">
+        <button class="btn primary" id="gLogin">Zaloguj przez Google</button>
+        <button class="btn" id="gNow">Synchronizuj teraz</button>
+        <button class="btn danger" id="gLogout">Wyloguj</button>
+      </div>
     </div>
     <div class="panel">
       <h3>Kopia zapasowa danych</h3>
@@ -1037,6 +1060,14 @@ function load(){
 function persist(){
   try{ localStorage.setItem(KEY, JSON.stringify(db)); }
   catch(e){ alert("Nie udało się zapisać danych na dysku: " + e.message); }
+  cloudChanged();
+}
+// data read from a backup file or from Google Drive, completed with defaults
+function normDb(data){
+  const x = Object.assign(structuredClone(DEFAULT), data); x.settings = Object.assign({}, DEFAULT.settings, data.settings);
+  for(const k of ["katalog","klienci","pojazdy","prace","magazynDocs","ksiega"]) if(!Array.isArray(x[k])) x[k] = [];
+  x.firma = Object.assign({}, DEFAULT.firma, data.firma); if(!(x.fakturaNext >= 1)) x.fakturaNext = 1; if(!(x.paragonNext >= 1)) x.paragonNext = 1;
+  return x;
 }
 
 /* ================= helpers ================= */
@@ -2794,7 +2825,7 @@ $("#fPrint").onclick = () => {
 /* ================= settings / backup ================= */
 function renderSettings(){
   $("#setCur").value = db.settings.cur; $("#setVat").value = db.settings.vat; $("#setRate").value = db.settings.stawka;
-  renderKat(); renderBases(); renderFirma();
+  renderKat(); renderBases(); renderFirma(); cloudRender();
   $("#lastBackup").textContent = db.lastBackup ? `Ostatnia kopia zapasowa: ${new Date(db.lastBackup).toLocaleString("pl-PL")}` : "Nie zrobiono jeszcze kopii zapasowej.";
 }
 $("#btnSaveSet").onclick = () => { db.settings.cur = $("#setCur").value.trim() || "€"; db.settings.vat = num($("#setVat").value); db.settings.stawka = num($("#setRate").value); persist(); toast("Zapisano ustawienia"); };
@@ -2812,14 +2843,14 @@ $("#fileImport").onchange = async e => {
     const data = JSON.parse(await f.text());
     if(!Array.isArray(data.orders)) throw new Error("to nie jest plik kopii programu");
     if(!confirm(`Wczytać kopię z pliku „${f.name}” (${data.orders.length} zleceń)? Obecne dane zostaną zastąpione.`)) return;
-    db = Object.assign(structuredClone(DEFAULT), data); db.settings = Object.assign({}, DEFAULT.settings, data.settings); for(const k of ["katalog","klienci","pojazdy","prace","magazynDocs","ksiega"]) if(!Array.isArray(db[k])) db[k] = []; db.firma = Object.assign({}, DEFAULT.firma, data.firma); if(!(db.fakturaNext >= 1)) db.fakturaNext = 1; if(!(db.paragonNext >= 1)) db.paragonNext = 1; persist(); refresh(); toast("Wczytano kopię zapasową");
+    db = normDb(data); persist(); refresh(); toast("Wczytano kopię zapasową");
   }catch(err){ alert("Nie udało się wczytać pliku: " + err.message); }
   e.target.value = "";
 };
 setTimeout(function remind(){
   if(document.getElementById("splash")) return setTimeout(remind, 500);   // wait until the start page is gone
   // gentle reminder if no backup for 7+ days and there is data
-  if(db.orders.length && (!db.lastBackup || Date.now() - new Date(db.lastBackup) > 7*864e5)) toast("Przypomnienie: zrób kopię zapasową danych (Ustawienia i kopia)");
+  if(!cloud.meta.enabled && db.orders.length && (!db.lastBackup || Date.now() - new Date(db.lastBackup) > 7*864e5)) toast("Przypomnienie: zrób kopię zapasową danych (Ustawienia i kopia)");
 }, 1500);
 
 /* ================= demo data ================= */
@@ -2851,11 +2882,208 @@ $("#btnDemoDel").onclick = () => {
   db.orders = db.orders.filter(o => !o.demo); persist(); toast("Usunięto przykładowe pojazdy");
 };
 
+/* ================= Google Drive: login and automatic saving ================= */
+const G_CLIENT = "961756977645-8uu805i2sguj7maor4eb8ksi5nu3nmtg.apps.googleusercontent.com";
+const G_SCOPE = "https://www.googleapis.com/auth/drive.file email";
+const G_FILE = "garage-zajac-dane.json";
+const G_KEY = "garageZajac.google";
+const G_SITE = "https://garagezajac.github.io/garage-zajac/garage-zajac.html";
+const DRV = "https://www.googleapis.com/drive/v3/files", UPL = "https://www.googleapis.com/upload/drive/v3/files";
+const cloud = {tok: null, exp: 0, client: null, state: "off", text: "", timer: null, busy: false, again: false, renewing: false, lastCheck: 0,
+  meta: (() => { try{ return JSON.parse(localStorage.getItem(G_KEY)) || {}; }catch(e){ return {}; } })()};
+// meta: {enabled, email, fileId, remote (modifiedTime of the Drive file we last saw), dirty (local changes not on Drive yet), synced}
+function cloudSaveMeta(){ try{ localStorage.setItem(G_KEY, JSON.stringify(cloud.meta)); }catch(e){} }
+const cloudAllowed = () => location.protocol === "https:" || !!window.__cloudTest;
+const gisReady = () => !!(window.google && google.accounts && google.accounts.oauth2);
+const hhmm = t => { const d = new Date(t); return pad(d.getHours()) + ":" + pad(d.getMinutes()); };
+
+function cloudUI(state, text){
+  cloud.state = state; cloud.text = text || "";
+  const b = $("#gBtn"); if(!b) return;
+  b.style.display = cloudAllowed() ? "" : "none";
+  b.className = "gbtn" + (state === "off" ? "" : " " + state);
+  $("#gTxt").textContent = text || {
+    off: "Zaloguj przez Google",
+    ok: "Dysk Google ✓" + (cloud.meta.synced ? " · " + hhmm(cloud.meta.synced) : ""),
+    warn: "Połącz ponownie z Google",
+    err: "Dysk Google – błąd, kliknij",
+    busy: "Łączenie…"}[state];
+  b.title = cloud.tok ? `Zalogowano: ${cloud.meta.email || "konto Google"} – dane zapisują się na Dysku Google` : "Dane na Dysku Google";
+  if($("#view-settings").classList.contains("active")) cloudRender();
+}
+function cloudRender(){
+  const allowed = cloudAllowed();
+  $("#gBtns").style.display = allowed ? "" : "none";
+  $("#gLogin").style.display = cloud.tok ? "none" : "";
+  $("#gLogin").textContent = cloud.meta.enabled ? "Połącz ponownie" : "Zaloguj przez Google";
+  $("#gNow").style.display = cloud.tok ? "" : "none";
+  $("#gLogout").style.display = cloud.meta.enabled ? "" : "none";
+  $("#gInfo").innerHTML = !allowed
+    ? `Ta kopia programu jest otwarta z pliku na komputerze i zapisuje dane tylko tutaj. Logowanie przez Google działa w wersji internetowej: <a href="${G_SITE}" target="_blank" rel="noopener">${G_SITE}</a>`
+    : cloud.tok ? `Zalogowano: ${esc(cloud.meta.email || "konto Google")}` + (cloud.meta.synced ? ` · ostatni zapis na Dysku: ${new Date(cloud.meta.synced).toLocaleString("pl-PL")}` : "") + (cloud.meta.dirty ? " · są zmiany do zapisania" : "")
+    : cloud.meta.enabled ? `Połączenie z Google wygasło${cloud.meta.email ? " (" + esc(cloud.meta.email) + ")" : ""}. Kliknij „Połącz ponownie” – zmiany z tego czasu zapiszą się wtedy na Dysku.`
+    : "Nie zalogowano – dane są tylko w tej przeglądarce.";
+}
+
+function cloudInitClient(){
+  if(cloud.client) return true;
+  if(!gisReady()) return false;
+  cloud.client = google.accounts.oauth2.initTokenClient({client_id: G_CLIENT, scope: G_SCOPE, callback: cloudOnToken, error_callback: cloudOnTokenError});
+  return true;
+}
+window.gisLoaded = () => { cloudInitClient(); };
+// must be called from a click (browsers block the Google window otherwise)
+function cloudConnect(){
+  if(!cloudAllowed() || cloud.renewing) return;
+  if(!cloudInitClient()){ cloudUI("err", "Brak połączenia z Google – sprawdź internet"); return; }
+  cloud.renewing = true;
+  if(!cloud.tok) cloudUI("busy", "Logowanie…");
+  const opt = {prompt: cloud.meta.enabled ? "" : "select_account"};
+  if(cloud.meta.email) opt.login_hint = cloud.meta.email;
+  cloud.client.requestAccessToken(opt);
+}
+function cloudOnToken(r){
+  cloud.renewing = false;
+  if(!r || r.error || !r.access_token){ cloudUI(cloud.tok ? "ok" : (cloud.meta.enabled ? "warn" : "off")); if(r && r.error && r.error !== "access_denied") toast("Logowanie Google nie powiodło się: " + r.error); return; }
+  cloud.tok = r.access_token; cloud.exp = Date.now() + (num(r.expires_in) || 3600) * 1000 - 60e3;
+  cloudWho().then(() => cloudSync(true));
+}
+function cloudOnTokenError(e){
+  cloud.renewing = false;
+  cloudUI(cloud.tok ? "ok" : (cloud.meta.enabled ? "warn" : "off"));
+  if(e && e.type === "popup_failed_to_open") toast("Przeglądarka zablokowała okno logowania – zezwól na wyskakujące okna dla tej strony");
+}
+
+async function gfetch(url, opt = {}){
+  const res = await fetch(url, Object.assign({}, opt, {headers: Object.assign({Authorization: "Bearer " + cloud.tok}, opt.headers || {})}));
+  if(res.status === 401){ cloud.tok = null; cloud.exp = 0; throw Object.assign(new Error("auth"), {auth: true}); }
+  if(!res.ok){ let t = ""; try{ t = await res.text(); }catch(e){} throw new Error("Dysk Google " + res.status + " " + t.slice(0, 200)); }
+  return res;
+}
+async function cloudWho(){
+  try{
+    const j = await (await gfetch("https://www.googleapis.com/oauth2/v3/userinfo")).json();
+    if(j.email && cloud.meta.email && j.email !== cloud.meta.email){ cloud.meta.fileId = null; cloud.meta.remote = null; }   // another account: its own file
+    if(j.email) cloud.meta.email = j.email;
+    cloudSaveMeta();
+  }catch(e){ if(e.auth) throw e; }
+}
+async function cloudFind(){
+  if(cloud.meta.fileId){
+    try{ const j = await (await gfetch(`${DRV}/${cloud.meta.fileId}?fields=id,modifiedTime,trashed`)).json(); if(!j.trashed) return j; }
+    catch(e){ if(e.auth) throw e; }
+  }
+  const q = encodeURIComponent(`name='${G_FILE}' and trashed=false`);
+  const j = await (await gfetch(`${DRV}?q=${q}&spaces=drive&orderBy=modifiedTime%20desc&pageSize=5&fields=files(id,modifiedTime)`)).json();
+  return (j.files || [])[0] || null;
+}
+async function cloudDownload(id){ return JSON.parse(await (await gfetch(`${DRV}/${id}?alt=media`)).text()); }
+async function cloudUpload(){
+  cloud.meta.dirty = false;   // changes made during the upload set it again
+  const body = JSON.stringify(db);
+  try{
+    let r;
+    if(cloud.meta.fileId){
+      r = await gfetch(`${UPL}/${cloud.meta.fileId}?uploadType=media&fields=id,modifiedTime`, {method: "PATCH", headers: {"Content-Type": "application/json"}, body});
+    } else {
+      const b = "gz" + Math.random().toString(36).slice(2);
+      const head = {name: G_FILE, mimeType: "application/json", description: "Dane programu Garage Zając – nie zmieniaj ręcznie"};
+      const mp = `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(head)}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--`;
+      r = await gfetch(`${UPL}?uploadType=multipart&fields=id,modifiedTime`, {method: "POST", headers: {"Content-Type": "multipart/related; boundary=" + b}, body: mp});
+    }
+    const j = await r.json();
+    cloud.meta.fileId = j.id; cloud.meta.remote = j.modifiedTime; cloud.meta.synced = Date.now(); cloudSaveMeta();
+  }catch(e){ cloud.meta.dirty = true; cloudSaveMeta(); throw e; }
+}
+function cloudApply(data, f){
+  db = normDb(data);
+  try{ localStorage.setItem(KEY, JSON.stringify(db)); }catch(e){}
+  cloud.meta.fileId = f.id; cloud.meta.remote = f.modifiedTime; cloud.meta.dirty = false; cloud.meta.synced = Date.now(); cloudSaveMeta();
+  refresh(); toast("Wczytano dane z Dysku Google");
+}
+const cloudEditing = () => $$(".overlay.open").length > 0;
+const hasData = d => !!(d.orders.length || d.magazynDocs.length || d.ksiega.length);
+// one step: take newer data from Drive, send local changes to Drive
+async function cloudSync(force){
+  if(!cloud.tok) return;
+  if(cloud.busy){ cloud.again = true; return; }
+  if(Date.now() > cloud.exp){ cloud.tok = null; cloudUI("warn"); return; }
+  if(!force && !cloud.meta.dirty && Date.now() - cloud.lastCheck < 20e3) return;
+  cloud.busy = true; cloud.lastCheck = Date.now();
+  clearTimeout(cloud.timer);
+  cloudUI("busy", cloud.meta.dirty ? "Zapisywanie na Dysku…" : "Sprawdzam Dysk…");
+  try{
+    const f = await cloudFind();
+    const remoteNew = !!f && f.modifiedTime !== cloud.meta.remote;
+    const firstTime = !cloud.meta.remote;
+    if(remoteNew && (cloud.meta.dirty || (firstTime && hasData(db)))){
+      const data = await cloudDownload(f.id);
+      cloud.meta.fileId = f.id;
+      const msg = firstTime
+        ? `Na Dysku Google są już dane programu (${(data.orders || []).length} zleceń), a w tej przeglądarce też są dane (${db.orders.length} zleceń).\n\nOK – wczytaj dane z Dysku (zastąpią dane w tej przeglądarce)\nAnuluj – zostaw dane z tej przeglądarki i zapisz je na Dysku`
+        : `Dane zmieniły się na innym urządzeniu, a tutaj też są niezapisane zmiany.\n\nOK – wczytaj dane z Dysku (zmiany z tego okna przepadną)\nAnuluj – zapisz dane z tego okna na Dysku (zastąpią zmiany z innego urządzenia)`;
+      if(!hasData(data) || !confirm(msg)){ if(hasData(data) || hasData(db)) await cloudUpload(); else cloudApply(data, f); }
+      else cloudApply(data, f);
+    } else if(remoteNew){
+      if(!cloudEditing()) cloudApply(await cloudDownload(f.id), f);   // a form is open: take it on the next check
+    } else {
+      cloud.meta.fileId = f ? f.id : null;
+      if(cloud.meta.dirty || !f) await cloudUpload();
+    }
+    cloud.meta.enabled = true; cloudSaveMeta();
+    cloud.busy = false;
+    cloudUI("ok");
+  }catch(e){
+    cloud.busy = false;
+    if(e.auth) cloudUI("warn");
+    else { console.error(e); cloudUI("err"); cloud.timer = setTimeout(() => cloudSync(true), 30e3); }
+  }
+  if(cloud.again){ cloud.again = false; cloudSync(); }
+}
+// called by persist(): save on Drive a moment after the last change
+function cloudChanged(){
+  if(!cloud.meta.enabled) return;
+  cloud.meta.dirty = true; cloudSaveMeta();
+  clearTimeout(cloud.timer);
+  if(cloud.tok) cloud.timer = setTimeout(() => cloudSync(true), 1500);
+  else cloudUI("warn");
+}
+function cloudLogout(){
+  if(!confirm("Wylogować z Google?\nDane zostaną w tej przeglądarce, ale przestaną się zapisywać na Dysku Google.")) return;
+  try{ if(cloud.tok && gisReady()) google.accounts.oauth2.revoke(cloud.tok, () => {}); }catch(e){}
+  cloud.tok = null; cloud.exp = 0; clearTimeout(cloud.timer);
+  cloud.meta = {email: cloud.meta.email}; cloudSaveMeta();
+  cloudUI("off"); toast("Wylogowano z Google");
+}
+$("#gBtn").onclick = () => {
+  if(cloud.tok && cloud.state !== "err"){ show("settings"); $("#gPanel").scrollIntoView({behavior: "smooth", block: "center"}); return; }
+  if(cloud.tok) cloudSync(true); else cloudConnect();
+};
+$("#gLogin").onclick = () => cloudConnect();
+$("#gNow").onclick = () => cloudSync(true);
+$("#gLogout").onclick = cloudLogout;
+// "JEDZIEMY" on the start page logs in again (a click lets the Google window open)
+window.onSplashGo = () => { if(cloud.meta.enabled && cloudAllowed() && !cloud.tok) cloudConnect(); };
+// the access lasts about an hour: renew it on a click shortly before it runs out
+document.addEventListener("click", e => {
+  if(e.target.closest && e.target.closest("#gBtn,#gLogin,#spGo")) return;
+  if(cloud.tok && cloud.exp - Date.now() < 5 * 60e3) cloudConnect();
+}, true);
+// changes made on another device: check when coming back to the program and every 2 minutes
+window.addEventListener("focus", () => cloudSync());
+document.addEventListener("visibilitychange", () => { if(!document.hidden) cloudSync(); });
+setInterval(() => { if(!document.hidden) cloudSync(); }, 120e3);
+function cloudBoot(){
+  cloudUI(cloud.meta.enabled ? "warn" : "off", cloud.meta.enabled ? "Połącz z Google" : "");
+  if(!document.getElementById("splash") && cloud.meta.enabled && cloudAllowed() && gisReady()) { /* no click yet: wait for the button */ }
+}
+
 /* ================= start ================= */
 if(!db.katalogInit){ db.orders.forEach(o => katLearn(getItems(o))); db.katalogInit = true; persist(); }
 if(!db.bazyInit){ db.orders.forEach(learnOrder); db.bazyInit = true; persist(); }
-window.addEventListener("beforeunload", e => { if(dirty){ e.preventDefault(); e.returnValue = ""; } });
+window.addEventListener("beforeunload", e => { if(dirty || (cloud.tok && cloud.meta.dirty)){ e.preventDefault(); e.returnValue = ""; } });
 show("board");
+cloudBoot();
 </script>
 </body>
 </html>
